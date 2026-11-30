@@ -32,8 +32,10 @@ export const tx = (tag, key, cls = "", html = false, extra = "") =>
   `<${tag}${cls ? ` class="${cls}"` : ""}${extra ? " " + extra : ""} ${html ? "data-i18n-html" : "data-i18n"}="${key}">${t(key)}</${tag}>`;
 
 const hdManifest = read("assets/heroes-dawn/manifest.json");
-/** In-game captures (build 1.0.2): [{ name, w, h, cap }] */
+/** In-game captures: [{ name, w, h, cap }] */
 export const hdImages = hdManifest.shots;
+/** Production key arts: [{ name, w, h, cap }] */
+export const hdKeys = hdManifest.keys;
 /** Illustrations: [{ slug, label, kind: "agent" | "place", zone: "ny" | "paris" | "moscow" | "salem" | "", w, h }] (cryptides are agents too, zone "salem") */
 export const hdArts = hdManifest.arts;
 

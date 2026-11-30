@@ -22,11 +22,13 @@ Le formulaire de la page Heroes Dawn (`#alpha`, aussi accessible depuis le bouto
 
 Pour récupérer la liste : tableau de bord Supabase → Table Editor → `site_alpha_signups` → Export → CSV, puis dans la Google Play Console (test fermé → Testeurs → liste d'e-mails) importer le CSV. Les doublons sont impossibles (index unique sur l'e-mail en minuscules). Pour supprimer une adresse sur demande : supprimer la ligne dans le tableau de bord. Configuration : `ALPHA` dans `tools/lib/data.mjs`.
 
-## Visuels Heroes Dawn (build 1.0.2)
+## Visuels Heroes Dawn et Hell Rising
 
 `npm run images` importe depuis `E:\Projets\HeroesDawn` (variable `HD_ROOT` pour un autre chemin) :
-- key art et logo « Aube Tactique » : `publication-aube-tactique/sources/key-art-paysage.png` et `steam/library-logo_1280.png` ;
-- captures réelles du jeu : `publication-aube-tactique/steam/screenshots`, `captures-release`, `captures-pc`, `captures-brutes` (liste `SHOTS` dans `tools/images.mjs`) ;
+- key art et logo « Aube Tactique » : `livrables/publication-stores-aube-tactique/sources/key-art-paysage.png` et `steam/library-logo_1280.png` ;
+- captures réelles du jeu : pack boutiques (`livrables/publication-stores-aube-tactique`) et captures récentes de `principal/.pilot-bench` (liste `SHOTS` dans `tools/images.mjs`) ;
+- key arts de production : `principal/03_Art_UI_UX/Identite/KeyArts` (liste `KEYS`) ;
+- Hell Rising (variable `HR_ROOT`) : captures du prototype et rendus d'ouverture (liste `HR_SHOTS`), sans révélation de la suite de l'histoire ;
 - illustrations des agents de The Dawn (cryptides inclus, ce sont des agents aussi) et de lieux : `principal/03_Art_UI_UX/Illustrations`. La liste des agents est dans `tools/lib/agents.mjs` ; leur zone, pouvoir et description (FR/EN) sont dans `i18n/{fr,en}.agents.json` (clés `ag.<slug>.t` et `ag.<slug>.d`, d'après `02_Lore_Narration/04_Agents_The_Dawn.md`).
 
 Les fichiers générés sont dans `assets/heroes-dawn/` (committés) ; `assets/og.jpg` et `assets/projects/heroes-dawn/poster.jpg` viennent de la capsule Steam principale.

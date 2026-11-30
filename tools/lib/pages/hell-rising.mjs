@@ -1,4 +1,4 @@
-// Hell Rising: teaser page. The project has just started, so this page deliberately says very little.
+// Hell Rising: teaser page. Prototype captures and opening scenes only: no later story spoilers.
 import { SITE, t, tx } from "../data.mjs";
 import { head, header, footer, scripts, sectionHead } from "../layout.mjs";
 
@@ -6,12 +6,12 @@ export const render = () => {
   const p = "";
   const img = (name, key, sizes = "(max-width: 900px) 100vw, 50vw") =>
     `<img src="assets/hell-rising/${name}.webp" srcset="assets/hell-rising/${name}-800.webp 800w, assets/hell-rising/${name}.webp 1600w" sizes="${sizes}" alt="${t(key)}" data-i18n-attr="alt:${key}" width="1600" height="900" loading="lazy" decoding="async">`;
-  return `${head({ title: t("page.hr.title"), desc: t("page.hr.desc"), prefix: p, canonical: SITE + "/hell-rising.html", page: "hr", image: `${SITE}/assets/hell-rising/cendres.webp` })}
+  return `${head({ title: t("page.hr.title"), desc: t("page.hr.desc"), prefix: p, canonical: SITE + "/hell-rising.html", page: "hr", image: `${SITE}/assets/hell-rising/gros-plan.webp` })}
 <body>
 ${header(p, "")}
 <main id="main">
   <section class="teaser teaser--page">
-    <img class="teaser-bg" src="assets/hell-rising/cendres.webp" srcset="assets/hell-rising/cendres-800.webp 800w, assets/hell-rising/cendres.webp 1600w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high">
+    <img class="teaser-bg" src="assets/hell-rising/gros-plan.webp" srcset="assets/hell-rising/gros-plan-800.webp 800w, assets/hell-rising/gros-plan.webp 1600w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high">
     <div class="wrap">
       ${tx("span", "hr.eyebrow", "eyebrow intro", false, 'style="--d:.1s"')}
       <h1 class="teaser-title intro" style="--d:.25s">Hell Rising</h1>
@@ -33,8 +33,7 @@ ${header(p, "")}
     <div class="wrap">
       ${sectionHead("hr.v.eyebrow", "hr.v.title", "hr.v.lead")}
       <div class="duo">
-        <figure class="duo-item frame reveal">${img("cendres", "hr.cap1")}<figcaption data-i18n="hr.cap1">${t("hr.cap1")}</figcaption></figure>
-        <figure class="duo-item frame reveal" style="--d:.1s">${img("vue-jeu", "hr.cap2")}<figcaption data-i18n="hr.cap2">${t("hr.cap2")}</figcaption></figure>
+        ${[["hud", "hr.cap1"], ["impact", "hr.cap2"], ["arene", "hr.cap3"], ["eda", "hr.cap4"], ["paris", "hr.cap5"], ["seuil", "hr.cap6"]].map(([name, key], i) => `<figure class="duo-item frame reveal" style="--d:${(i % 2) * 0.1}s">${img(name, key)}<figcaption data-i18n="${key}">${t(key)}</figcaption></figure>`).join("\n        ")}
       </div>
       ${tx("p", "hr.note", "teaser-note reveal")}
     </div>

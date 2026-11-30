@@ -1,4 +1,4 @@
-import { SITE, hdImages, t, tx } from "../data.mjs";
+import { SITE, hdImages, hdKeys, t, tx } from "../data.mjs";
 import { head, header, footer, scripts, hdImg, sectionHead } from "../layout.mjs";
 import { keyArtHero, featureTabs, agentsViewer, alphaSection, wishBanner } from "../sections.mjs";
 import { FEATURES } from "./home.mjs";
@@ -8,7 +8,7 @@ export const render = () => {
   const game = {
     "@context": "https://schema.org", "@type": "VideoGame", name: "Heroes Dawn", url: SITE + "/heroes-dawn.html",
     image: SITE + "/assets/projects/heroes-dawn/poster.jpg", description: t("page.hd.desc"), genre: "Tactical management RPG",
-    gamePlatform: ["Android", "iOS", "PC (Steam)"], datePublished: "2027-01-15", applicationCategory: "Game", author: { "@type": "Organization", name: "STUDIO N29", url: SITE + "/" },
+    gamePlatform: ["Android", "PC (Steam)"], datePublished: "2027-01-15", applicationCategory: "Game", author: { "@type": "Organization", name: "STUDIO N29", url: SITE + "/" },
   };
   const sub = [["overview", "sub.overview"], ["lore", "sub.lore"], ["gameplay", "sub.gameplay"], ["agents", "sub.agents"], ["screens", "sub.screens"], ["roadmap", "sub.roadmap"], ["alpha", "sub.alpha"]];
   return `${head({ title: t("page.hd.title"), desc: t("page.hd.desc"), prefix: p, canonical: SITE + "/heroes-dawn.html", page: "hd",
@@ -70,6 +70,15 @@ ${header(p, "heroes")}
       ${sectionHead("hd.gal.eyebrow", "hd.gal.title", "hd.gal.lead")}
       <div class="gallery gallery--grid" data-gallery>
         ${hdImages.map((x, i) => `<button type="button" class="shot reveal" style="--d:${(i % 3) * 0.07}s" aria-label="${t("pg.zoom")}" data-i18n-attr="aria-label:pg.zoom">${hdImg(p, x.name, "", { w: x.w, h: x.h, altKey: `hd.cap.${x.cap}`, sizes: "(max-width: 700px) 100vw, 33vw" })}</button>`).join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cut" id="keyarts">
+    <div class="wrap">
+      ${sectionHead("hd.ka.eyebrow", "hd.ka.title", "hd.ka.lead")}
+      <div class="gallery gallery--grid" data-gallery>
+        ${hdKeys.map((x, i) => `<button type="button" class="shot reveal" style="--d:${i * 0.07}s" aria-label="${t("pg.zoom")}" data-i18n-attr="aria-label:pg.zoom">${hdImg(p, x.name, "", { w: x.w, h: x.h, altKey: `hd.cap.${x.cap}`, sizes: "(max-width: 700px) 100vw, 33vw" })}</button>`).join("")}
       </div>
     </div>
   </section>

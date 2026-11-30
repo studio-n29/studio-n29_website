@@ -45,7 +45,7 @@ ${header(p, "studio")}
         </div>
       </div>
       <div class="split split--rev">
-        <div class="split-media reveal"><img src="assets/hell-rising/cendres.webp" srcset="assets/hell-rising/cendres-800.webp 800w, assets/hell-rising/cendres.webp 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="${t("hr.cap1")}" data-i18n-attr="alt:hr.cap1" width="1600" height="900" loading="lazy" decoding="async"></div>
+        <div class="split-media reveal"><img src="assets/hell-rising/gros-plan.webp" srcset="assets/hell-rising/gros-plan-800.webp 800w, assets/hell-rising/gros-plan.webp 1600w" sizes="(max-width: 900px) 100vw, 640px" alt="${t("hr.cap1")}" data-i18n-attr="alt:hr.cap1" width="1600" height="900" loading="lazy" decoding="async"></div>
         <div class="split-text reveal" style="--d:.1s">
           ${tx("span", "s.hr.eyebrow", "eyebrow")}
           ${tx("h3", "s.hr.title", "section-title")}

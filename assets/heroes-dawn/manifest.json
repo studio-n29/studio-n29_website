@@ -19,12 +19,6 @@
       "cap": "board"
     },
     {
-      "name": "plateau-brouillard",
-      "w": 1600,
-      "h": 900,
-      "cap": "fog"
-    },
-    {
       "name": "qg",
       "w": 1600,
       "h": 900,
@@ -79,10 +73,10 @@
       "cap": "minigame"
     },
     {
-      "name": "minijeu-infiltration",
+      "name": "repaire",
       "w": 1600,
       "h": 900,
-      "cap": "stealth"
+      "cap": "lair"
     },
     {
       "name": "pass",
@@ -95,6 +89,26 @@
       "w": 1600,
       "h": 900,
       "cap": "shop"
+    }
+  ],
+  "keys": [
+    {
+      "name": "ka-qg",
+      "w": 1600,
+      "h": 900,
+      "cap": "kaHq"
+    },
+    {
+      "name": "ka-combat",
+      "w": 1600,
+      "h": 900,
+      "cap": "kaFight"
+    },
+    {
+      "name": "ka-recrutement",
+      "w": 1600,
+      "h": 900,
+      "cap": "kaRecruit"
     }
   ],
   "arts": [

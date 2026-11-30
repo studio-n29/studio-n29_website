@@ -9,7 +9,7 @@ const org = {
       founder: { "@type": "Person", name: "Djason Nathiez" },
       address: { "@type": "PostalAddress", addressRegion: "Hauts-de-France", addressCountry: "FR" } },
     { "@type": "VideoGame", name: "Heroes Dawn", url: SITE + "/heroes-dawn.html", image: SITE + "/assets/projects/heroes-dawn/poster.jpg",
-      genre: "Tactical management RPG", gamePlatform: ["Android", "iOS", "PC (Steam)"], datePublished: "2027-01-15", author: { "@type": "Organization", name: "STUDIO N29" } },
+      genre: "Tactical management RPG", gamePlatform: ["Android", "PC (Steam)"], datePublished: "2027-01-15", author: { "@type": "Organization", name: "STUDIO N29" } },
   ],
 };
 
@@ -21,15 +21,16 @@ export const FEATURES = [
   ["qg", "hd.f4", "hq"],
   ["missions", "hd.f5", "missions"],
   ["minijeu", "hd.f6", "minigame"],
+  ["repaire", "hd.f7", "lair"],
 ];
 
 export const render = () => {
   const p = "";
-  const strip = ["combat-sort", "plateau-brouillard", "fiche", "grimoire", "recrutement", "expeditions"];
+  const strip = ["combat-sort", "plateau", "fiche", "grimoire", "recrutement", "expeditions"];
   const thumb = (src) => `<img src="${src}" alt="" aria-hidden="true" width="248" height="140" loading="lazy" decoding="async">`;
   const dock = [
     ["heroes-dawn.html", hdImg(p, "combat", "", { w: 248, h: 140, sizes: "124px" }).replace('alt=""', 'alt="" aria-hidden="true"'), "dock.1.s", "dock.1.t"],
-    ["hell-rising.html", thumb("assets/hell-rising/vue-jeu-800.webp"), "dock.2.s", "dock.2.t"],
+    ["hell-rising.html", thumb("assets/hell-rising/hud-800.webp"), "dock.2.s", "dock.2.t"],
     ["studio.html", hdImg(p, "equipe", "", { w: 248, h: 140, sizes: "124px" }).replace('alt=""', 'alt="" aria-hidden="true"'), "dock.3.s", "dock.3.t"],
   ];
   const dockHtml = `
@@ -86,7 +87,7 @@ ${header(p, "")}
   ${wishBanner(p, { secondary: `<a class="btn btn--ghost" href="heroes-dawn.html#alpha"><span data-i18n="alpha.cta">${t("alpha.cta")}</span><span class="arrow" aria-hidden="true">→</span></a>` })}
 
   <section class="teaser" id="hell-rising">
-    <img class="teaser-bg" src="assets/hell-rising/cendres.webp" srcset="assets/hell-rising/cendres-800.webp 800w, assets/hell-rising/cendres.webp 1600w" sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="teaser-bg" src="assets/hell-rising/gros-plan.webp" srcset="assets/hell-rising/gros-plan-800.webp 800w, assets/hell-rising/gros-plan.webp 1600w" sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="wrap">
       ${tx("span", "hr.eyebrow", "eyebrow reveal")}
       <h2 class="teaser-title reveal">Hell Rising</h2>
