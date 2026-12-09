@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebGL demo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #06080d; color: #ece7dc; font: 16px/1.4 system-ui, sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #fallback { display: none; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 1rem; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="fallback">WebGL is not available in this browser.</div>
+<script>
+(function () {
+  var canvas = document.getElementById("c");
+  var gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+  if (!gl) { canvas.style.display = "none"; document.getElementById("fallback").style.display = "flex"; return; }
+  function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec2 p;attribute vec3 c;uniform float a;uniform float r;varying vec3 v;void main(){float s=sin(a),k=cos(a);vec2 q=vec2(p.x*k-p.y*s,p.x*s+p.y*k);gl_Position=vec4(q.x/r,q.y,0.,1.);v=c;}"));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, "precision mediump float;varying vec3 v;void main(){gl_FragColor=vec4(v,1.);}"));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  var data = new Float32Array([
+     0.0,  0.7,  0.84, 0.69, 0.36,
+    -0.6, -0.5,  0.94, 0.39, 0.30,
+     0.6, -0.5,  0.20, 0.30, 0.50
+  ]);
+  var buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  var pl = gl.getAttribLocation(prog, "p"), cl = gl.getAttribLocation(prog, "c");
+  gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 20, 0);
+  gl.enableVertexAttribArray(cl); gl.vertexAttribPointer(cl, 3, gl.FLOAT, false, 20, 8);
+  var ua = gl.getUniformLocation(prog, "a"), ur = gl.getUniformLocation(prog, "r");
+  function frame(t) {
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(0.024, 0.031, 0.051, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(ua, t / 1000);
+    gl.uniform1f(ur, w / h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

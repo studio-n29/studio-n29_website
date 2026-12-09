@@ -61,4 +61,23 @@ export const PROJECTS = [
     media: m("n29-hq", [["01.webp", 1280, 860], ["02.webp", 1280, 860], ["03.webp", 1280, 860], ["04.webp", 1280, 860], ["05.webp", 1280, 860], ["06.webp", 1280, 860], ["07.webp", 390, 844], ["08.webp", 390, 844]]) },
   { slug: "project-x", name: "Project X", cover: "project-x-cover.svg", cat: "game", engine: "Unity", tech: ["Unity", "C#"], c: 3, status: "nda", nda: true },
 ];
+/** Where the WebGL builds are hosted. Large builds (> 100 MB per file) cannot live on GitHub Pages: upload each build to an external static host
+ *  under <BUILDS_HOST><slug>/ (index.html at its root) and put the base URL here, e.g. "https://play.n29-studio.fr/". Empty: builds are served from builds/<slug>/ in this repo. */
+export const BUILDS_HOST = "https://play.n29-studio.fr/"; // Cloudflare R2 bucket n29-play, custom domain
+export const gameBuild = (slug, host = BUILDS_HOST) => (host ? `${host.replace(/\/*$/, "/")}${slug}/` : `builds/${slug}/`);
+/** Playable (WebGL) games. Image paths are relative to assets/. `credits` (optional): { school, team: [{ name, role }] } shown under the controls ; fill `team` with the real names. `build` is a local folder (builds/<slug>/, with an index.html) or an https:// URL.
+ *  Set ready: true once the build is uploaded: until then the game shows "Coming soon" and no iframe/link points to the missing folder. */
+export const GAMES = [
+  { slug: "delight", name: "Delight", hero: "play/delight.webp", cover: "play/delight-800.webp", engine: "Unity 6", build: gameBuild("delight"), ready: false, credits: { school: "Rubika", team: [] }, aspect: "16 / 9", page: "projects/delight.html",
+    shots: ["projects/delight/03.webp", "projects/delight/04.webp", "projects/delight/06.webp"] },
+  { slug: "discosmos", name: "Discosmos", hero: "play/discosmos.webp", cover: "play/discosmos-800.webp", engine: "Unity (URP)", build: gameBuild("discosmos"), ready: false, credits: { school: "Rubika", team: [] }, aspect: "16 / 9", page: "projects/discosmos.html",
+    shots: ["projects/discosmos/01.webp", "projects/discosmos/02.webp", "projects/discosmos/03.webp"] },
+  { slug: "hell-rising", name: "Hell Rising", hero: "play/hell-rising.webp", cover: "play/hell-rising-800.webp", engine: "Unity", build: gameBuild("hell-rising"), ready: true, aspect: "16 / 9", page: "hell-rising.html",
+    shots: ["hell-rising/hud-800.webp", "hell-rising/impact-800.webp", "hell-rising/arene-800.webp"] },
+  { slug: "heroes-dawn", name: "Heroes Dawn", hero: "heroes-dawn/keyart.webp", cover: "heroes-dawn/keyart-960.webp", engine: "Unity 6", build: gameBuild("heroes-dawn"), ready: true, aspect: "16 / 9", page: "heroes-dawn.html",
+    shots: ["heroes-dawn/combat-800.webp", "heroes-dawn/plateau.webp", "heroes-dawn/qg.webp"] },
+];
+/** Sample page (play/demo.html): same layout as a game page, with a tiny WebGL demo. Not listed in the library or the sitemap. */
+export const DEMO_GAME = { slug: "demo", name: "WebGL demo", hero: "hell-rising/gros-plan.webp", cover: "hell-rising/gros-plan-800.webp", engine: "WebGL", build: "builds/demo/", ready: true, aspect: "16 / 9", page: "playable-games.html", shots: [] };
+export const gameBuildSrc = (g, prefix) => (/^https:\/\//.test(g.build) ? `${g.build.replace(/\/*$/, "/")}index.html` : `${prefix}${g.build}index.html`);
 export const projectHref = (p, prefix) => `${prefix}${p.href || `projects/${p.slug}.html`}`;

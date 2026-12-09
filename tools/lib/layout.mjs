@@ -41,6 +41,7 @@ export const wishlist = (cls = "") => STEAM_URL
 
 const NAV = [
   ["heroes", "heroes-dawn.html", "nav.heroes"],
+  ["play", "playable-games.html", "nav.play"],
   ["studio", "studio.html", "nav.studio"],
   ["portfolio", "portfolio.html", "nav.portfolio"],
   ["contact", "contact.html", "nav.contact"],
@@ -84,6 +85,7 @@ export const footer = (prefix) => `<footer class="site-footer">
       <ul>
         <li><a href="${prefix}studio.html" data-i18n="nav.studio">${t("nav.studio")}</a></li>
         <li><a href="${prefix}hell-rising.html">Hell Rising</a></li>
+        <li><a href="${prefix}playable-games.html" data-i18n="nav.play">${t("nav.play")}</a></li>
         <li><a href="${prefix}portfolio.html" data-i18n="nav.portfolio">${t("nav.portfolio")}</a></li>
         <li><a href="${prefix}contact.html" data-i18n="nav.contact">${t("nav.contact")}</a></li>
       </ul>
@@ -103,9 +105,9 @@ export const footer = (prefix) => `<footer class="site-footer">
   </div>
 </footer>`;
 
-export const scripts = (prefix, { form = false, lightbox = false, filter = false, tabs = false, alpha = false } = {}) => {
+export const scripts = (prefix, { form = false, lightbox = false, filter = false, tabs = false, alpha = false, play = false, library = false } = {}) => {
   const s = (name) => `<script src="${prefix}${ver(`js/${name}.js`)}" defer></script>\n`;
-  return `${s("i18n-data")}${s("i18n")}${s("ui")}${form ? s("form") : ""}${alpha ? s("alpha") : ""}${tabs ? s("tabs") : ""}${lightbox ? s("lightbox") : ""}${filter ? s("filter") : ""}</body>
+  return `${s("i18n-data")}${s("i18n")}${s("ui")}${form ? s("form") : ""}${alpha ? s("alpha") : ""}${tabs ? s("tabs") : ""}${lightbox ? s("lightbox") : ""}${filter ? s("filter") : ""}${play ? s("play") : ""}${library ? s("library") : ""}</body>
 </html>
 `;
 };
@@ -134,3 +136,6 @@ export const sectionHead = (eyebrowKey, titleKey, leadKey = "") => `<div class="
         ${tx("h2", titleKey, "section-title reveal")}
         ${leadKey ? tx("p", leadKey, "lead reveal", false, 'style="--d:.1s"') : ""}
       </div>`;
+
+/** Credits block of a game (school line + team list when names are provided). Empty string without credits. */
+export const credits = (g) => !g.credits ? "" : `<div class="play-credits">${tx("h4", "play.credits", "play-h")}${g.credits.school === "Rubika" ? tx("p", "play.credits.rubika") : ""}${g.credits.team.length ? `<ul>${g.credits.team.map((m) => `<li><strong>${m.name}</strong>${m.role ? ` — ${m.role}` : ""}</li>`).join("")}</ul>` : ""}</div>`;
