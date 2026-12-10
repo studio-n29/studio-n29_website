@@ -110,5 +110,5 @@ ${header(p, "")}
   </section>
 </main>
 ${footer(p)}
-${scripts(p, { tabs: true, alpha: true })}`;
+${scripts(p, { tabs: true })}`;
 };

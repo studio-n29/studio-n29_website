@@ -105,9 +105,9 @@ export const footer = (prefix) => `<footer class="site-footer">
   </div>
 </footer>`;
 
-export const scripts = (prefix, { form = false, lightbox = false, filter = false, tabs = false, alpha = false, play = false, library = false } = {}) => {
+export const scripts = (prefix, { form = false, lightbox = false, filter = false, tabs = false, play = false, library = false } = {}) => {
   const s = (name) => `<script src="${prefix}${ver(`js/${name}.js`)}" defer></script>\n`;
-  return `${s("i18n-data")}${s("i18n")}${s("ui")}${form ? s("form") : ""}${alpha ? s("alpha") : ""}${tabs ? s("tabs") : ""}${lightbox ? s("lightbox") : ""}${filter ? s("filter") : ""}${play ? s("play") : ""}${library ? s("library") : ""}</body>
+  return `${s("i18n-data")}${s("i18n")}${s("ui")}${form ? s("form") : ""}${tabs ? s("tabs") : ""}${lightbox ? s("lightbox") : ""}${filter ? s("filter") : ""}${play ? s("play") : ""}${library ? s("library") : ""}</body>
 </html>
 `;
 };

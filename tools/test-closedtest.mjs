@@ -43,4 +43,25 @@ if (existsSync(join(ROOT, "heroes-dawn-test.html"))) {
   t("built page is listed in the sitemap", () => assert.ok(read("sitemap.xml").includes("heroes-dawn-test.html")));
   t("English pre-render has no French text", () => { const h = read("heroes-dawn-test.html"); assert.ok(!/Rejoignez|Installez|Devenez/.test(h.replace(/data-i18n[^>]*>/g, ""))); });
 }
+console.log("alpha form replaced");
+t("heroes page and home link to the test page and keep #alpha", () => {
+  for (const f of ["heroes-dawn.html", "index.html"]) {
+    const h = read(f);
+    assert.ok(h.includes('id="alpha"'), f + " id=alpha");
+    assert.ok(h.includes('href="heroes-dawn-test.html"'), f + " link");
+  }
+  assert.ok(read("index.html").includes('href="heroes-dawn.html#alpha"'), "home banner still targets #alpha");
+  assert.ok(read("heroes-dawn.html").includes('href="#alpha"'), "hero button still targets #alpha");
+});
+t("the old form is gone", () => {
+  for (const f of ["heroes-dawn.html", "index.html"]) {
+    const h = read(f);
+    for (const bad of ["alpha-form", "js/alpha.js", "site_alpha_signups", "supabase.co"]) assert.ok(!h.includes(bad), f + " still has " + bad);
+  }
+  assert.ok(!existsSync(join(ROOT, "js", "alpha.js")), "js/alpha.js deleted");
+  for (const [l, o] of [["en", en], ["fr", fr]]) {
+    assert.ok(!Object.keys(o).some((k) => k.startsWith("alpha.done.")), l + " alpha.done.*");
+    for (const k of ["alpha.email", "alpha.consent", "alpha.submit", "alpha.again"]) assert.ok(!(k in o), l + " " + k);
+  }
+});
 console.log(`${n} passed`);

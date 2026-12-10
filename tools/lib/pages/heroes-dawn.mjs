@@ -107,5 +107,5 @@ ${header(p, "heroes")}
   ${wishBanner(p, { secondary: `<a class="btn btn--ghost" href="contact.html"><span data-i18n="hd.cta.press">${t("hd.cta.press")}</span><span class="arrow" aria-hidden="true">→</span></a>` })}
 </main>
 ${footer(p)}
-${scripts(p, { lightbox: true, tabs: true, alpha: true })}`;
+${scripts(p, { lightbox: true, tabs: true })}`;
 };

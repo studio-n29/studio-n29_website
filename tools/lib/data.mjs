@@ -12,9 +12,6 @@ export const MALT = "https://www.malt.fr/profile/djasonnathiez";
 export const LINKEDIN = "https://www.linkedin.com/in/djason-nathiez-391b2b365";
 export const ACCESS_KEY = "2061a5e7-2cc7-434f-b98f-9d11cdc1b6da"; // Web3Forms public key (client-side by design)
 
-/** Android Alpha sign-up (Supabase, table public.site_alpha_signups: insert-only for the public key). Export the list as CSV from the Supabase dashboard
- *  (Table Editor > site_alpha_signups > Export) and import the emails in Google Play Console. The publishable key is public by design. */
-export const ALPHA = { url: "https://ulwbghlrglwccozbdlvr.supabase.co", key: "sb_publishable_0Zig_nNczVDf_U5MuMxEQQ_fU1b0J8m" };
 /** Google Play closed test of Heroes Dawn (page heroes-dawn-test.html). Fill both links once the Google Group and the Play Console test exist;
  *  an empty or non-https link renders a disabled "opening soon" button, never a dead link. group: Google Group (open to everyone) used as the tester list;
  *  optin: the "become a tester" link shown in the Play Console for the closed test. */

@@ -18,11 +18,16 @@ Site statique du studio (EN par défaut / FR) publié via GitHub Pages sur `n29-
 Sections partagées accueil / Heroes Dawn (onglets de fonctionnalités, visionneuse de personnages, bannière wishlist) : `tools/lib/sections.mjs`.
 Polices auto-hébergées (Barlow, Barlow Condensed, licence OFL) dans `assets/fonts/`. Palette « Aube Tactique » du jeu : marine `#101C29`, ivoire `#ECE7DC`, laiton `#D6AF5B`.
 
-## Inscriptions à l'Alpha Android
+## Test fermé Android de Heroes Dawn
 
-Le formulaire de la page Heroes Dawn (`#alpha`, aussi accessible depuis le bouton de l'accueil) enregistre l'e-mail du compte Google et le consentement dans la table Supabase `public.site_alpha_signups` (projet N29 HQ). La clé publique y est en insertion seule : personne ne peut lire ni supprimer depuis le site.
+La page `heroes-dawn-test.html` (appel à l'action sur l'accueil et sur la page Heroes Dawn, ancre `#alpha`) fait rejoindre le test fermé Google Play en deux clics : 1) rejoindre un groupe Google ouvert à tous, 2) ouvrir le lien « devenir testeur » de la Play Console, puis installer le jeu et le garder 14 jours (Google demande au moins 12 testeurs inscrits sur cette durée). Le site ne collecte aucune donnée pour ce test.
 
-Pour récupérer la liste : tableau de bord Supabase → Table Editor → `site_alpha_signups` → Export → CSV, puis dans la Google Play Console (test fermé → Testeurs → liste d'e-mails) importer le CSV. Les doublons sont impossibles (index unique sur l'e-mail en minuscules). Pour supprimer une adresse sur demande : supprimer la ligne dans le tableau de bord. Configuration : `ALPHA` dans `tools/lib/data.mjs`.
+Mise en place (une fois) :
+1. Créer un groupe Google (Google Groups) dont tout le monde peut devenir membre, et l'ajouter comme liste de testeurs du test fermé dans la Google Play Console (Test → Test fermé → Testeurs → liste d'e-mails ou groupe Google).
+2. Dans `tools/lib/data.mjs`, renseigner `TEST = { group, optin }` : `group` = lien d'invitation du groupe, `optin` = lien « devenir testeur » du test fermé. Tant qu'un lien est vide ou n'est pas en `https://`, son bouton reste désactivé (« Ouverture prochaine »).
+3. `npm run build`, puis publier.
+
+L'ancien formulaire e-mail (table Supabase `public.site_alpha_signups`, projet N29 HQ) a été retiré du site ; la table n'est plus utilisée et peut être supprimée dans le tableau de bord Supabase.
 
 ## Visuels Heroes Dawn et Hell Rising
 
