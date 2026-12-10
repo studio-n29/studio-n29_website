@@ -56,9 +56,13 @@
     <div class="wrap">
       <div class="play-bar">
         <p class="play-warn" data-i18n="play.warn">Best on a computer with a keyboard. Loading can take a moment: browser builds are heavy.</p>
-        
+        <div class="play-tools"><button class="btn btn--ghost btn--sm" type="button" data-fullscreen hidden><span data-i18n="play.btn.fs">Fullscreen</span></button><a class="btn btn--ghost btn--sm" href="https://play.n29-studio.fr/discosmos/index.html" target="_blank" rel="noopener"><span data-i18n="play.btn.newtab">Open in a new tab</span></a></div>
       </div>
-      <div class="play-frame play-frame--soon" style="aspect-ratio:16 / 9"><p class="play-status" data-i18n="play.btn.soon">Playable soon</p></div>
+      <div class="play-frame is-loading" data-play style="aspect-ratio:16 / 9">
+          <iframe src="https://play.n29-studio.fr/discosmos/index.html" title="Discosmos" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="lazy"></iframe>
+          <p class="play-status" data-i18n="play.loading">Loading the game…</p>
+          <p class="play-error" hidden data-i18n="play.nowebgl">Your browser does not support WebGL, so the game cannot start here. Try a recent desktop browser.</p>
+        </div>
       <div class="play-info">
         <div><h2 class="play-h" data-i18n="play.controls">Controls</h2><p data-i18n="play.discosmos.controls">PC: right click to move, attack or target. Ability keys are set in the game. Mobile: tap the ground or an enemy to move and attack; two on-screen buttons, “A” (ability, aimed at the nearest enemy) and “GLIDE”. In portrait the game asks you to rotate the phone.</p></div>
         <div><p data-i18n="play.discosmos.desc">Discosmos in your browser: a competitive 3D MOBA built in two months, with synchronous netcode. Pick “PLAY OFFLINE (VS AI)” in the menu to play right away, 2v2 with one AI ally against two AI opponents, with no server needed. Online matches only work while the game servers are running and other players are connected. The first load is about 119 MB.</p></div>

@@ -56,9 +56,13 @@
     <div class="wrap">
       <div class="play-bar">
         <p class="play-warn" data-i18n="play.warn">Best on a computer with a keyboard. Loading can take a moment: browser builds are heavy.</p>
-        
+        <div class="play-tools"><button class="btn btn--ghost btn--sm" type="button" data-fullscreen hidden><span data-i18n="play.btn.fs">Fullscreen</span></button><a class="btn btn--ghost btn--sm" href="https://play.n29-studio.fr/delight/index.html" target="_blank" rel="noopener"><span data-i18n="play.btn.newtab">Open in a new tab</span></a></div>
       </div>
-      <div class="play-frame play-frame--soon" style="aspect-ratio:16 / 9"><p class="play-status" data-i18n="play.btn.soon">Playable soon</p></div>
+      <div class="play-frame is-loading" data-play style="aspect-ratio:16 / 9">
+          <iframe src="https://play.n29-studio.fr/delight/index.html" title="Delight" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="lazy"></iframe>
+          <p class="play-status" data-i18n="play.loading">Loading the game…</p>
+          <p class="play-error" hidden data-i18n="play.nowebgl">Your browser does not support WebGL, so the game cannot start here. Try a recent desktop browser.</p>
+        </div>
       <div class="play-info">
         <div><h2 class="play-h" data-i18n="play.controls">Controls</h2><p data-i18n="play.delight.controls">Move: WASD / ZQSD / arrows. Melee: J or left click. Ranged: K or right click (aim with the mouse). Roll: Space or Shift. Interact: E. Rope: Ctrl. Map: M or Tab. Pause: Esc or P. Respawn: R. Gamepad supported; touch controls on mobile (landscape, best on recent phones).</p></div>
         <div><p data-i18n="play.delight.desc">Delight in your browser. A first WebGL build of the game, playable without installing anything. Sound starts after a click on “Click to play”; there is no save, and the first load is heavy.</p></div>

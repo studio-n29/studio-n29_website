@@ -32,10 +32,12 @@ t("i18n keys exist in en and fr", () => {
 
 if (existsSync(join(ROOT, "play"))) {
   console.log("play pages");
-  t("unreleased game page (delight) has no iframe, shows the soon state", () => {
-    const h = read("play/delight.html");
-    assert.ok(h.includes('data-i18n="play.btn.soon"'));
-    assert.ok(!h.includes("<iframe"));
+  t("each game page matches its state: iframe when ready, soon state otherwise", () => {
+    for (const g of GAMES) {
+      const h = read(`play/${g.slug}.html`);
+      if (g.ready) assert.ok(h.includes("<iframe") && h.includes(gameBuildSrc(g, "../")), g.slug + " iframe");
+      else assert.ok(h.includes('data-i18n="play.btn.soon"') && !h.includes("<iframe"), g.slug + " soon");
+    }
   });
   t("demo page embeds the demo build, noindex, not in sitemap", () => {
     const h = read("play/demo.html");
@@ -57,11 +59,13 @@ if (existsSync(join(ROOT, "playable-games.html"))) {
     assert.equal(panels.length, 4);
     assert.equal(panels.filter((p) => !/\bhidden\b/.test(p)).length, 1);
   });
-  t("unreleased games get an inert soon button, no play link", () => {
+  t("library: play link for ready games, inert soon button for the others", () => {
     const h = read("playable-games.html");
-    assert.ok(h.includes('data-i18n="play.btn.soon"'));
-    assert.ok(!/href="play\/(delight|discosmos)\.html"[^>]*>\s*<span data-i18n="play\.btn\.play"/.test(h));
-    assert.ok(["hell-rising", "heroes-dawn"].every((s) => h.includes(`href="play/${s}.html"`)));
+    for (const g of GAMES) {
+      const link = new RegExp(String.raw`href="play/${g.slug}\.html"[^>]*>\s*<span data-i18n="play\.btn\.play"`);
+      assert.equal(link.test(h), g.ready, g.slug);
+    }
+    if (GAMES.some((g) => !g.ready)) assert.ok(h.includes('data-i18n="play.btn.soon"'));
   });
 }
 console.log(`${n} passed`);

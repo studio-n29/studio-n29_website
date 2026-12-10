@@ -68,9 +68,9 @@ export const gameBuild = (slug, host = BUILDS_HOST) => (host ? `${host.replace(/
 /** Playable (WebGL) games. Image paths are relative to assets/. `credits` (optional): { school, team: [{ name, role }] } shown under the controls ; fill `team` with the real names. `build` is a local folder (builds/<slug>/, with an index.html) or an https:// URL.
  *  Set ready: true once the build is uploaded: until then the game shows "Coming soon" and no iframe/link points to the missing folder. */
 export const GAMES = [
-  { slug: "delight", name: "Delight", hero: "play/delight.webp", cover: "play/delight-800.webp", engine: "Unity 6", build: gameBuild("delight"), ready: false, credits: { school: "Rubika", team: [] }, aspect: "16 / 9", page: "projects/delight.html",
+  { slug: "delight", name: "Delight", hero: "play/delight.webp", cover: "play/delight-800.webp", engine: "Unity 6", build: gameBuild("delight"), ready: true, credits: { school: "Rubika", team: [] }, aspect: "16 / 9", page: "projects/delight.html",
     shots: ["projects/delight/03.webp", "projects/delight/04.webp", "projects/delight/06.webp"] },
-  { slug: "discosmos", name: "Discosmos", hero: "play/discosmos.webp", cover: "play/discosmos-800.webp", engine: "Unity (URP)", build: gameBuild("discosmos"), ready: false, credits: { school: "Rubika", team: [] }, aspect: "16 / 9", page: "projects/discosmos.html",
+  { slug: "discosmos", name: "Discosmos", hero: "play/discosmos.webp", cover: "play/discosmos-800.webp", engine: "Unity (URP)", build: gameBuild("discosmos"), ready: true, credits: { school: "Rubika", team: [] }, aspect: "16 / 9", page: "projects/discosmos.html",
     shots: ["projects/discosmos/01.webp", "projects/discosmos/02.webp", "projects/discosmos/03.webp"] },
   { slug: "hell-rising", name: "Hell Rising", hero: "play/hell-rising.webp", cover: "play/hell-rising-800.webp", engine: "Unity", build: gameBuild("hell-rising"), ready: true, aspect: "16 / 9", page: "hell-rising.html",
     shots: ["hell-rising/hud-800.webp", "hell-rising/impact-800.webp", "hell-rising/arene-800.webp"] },
