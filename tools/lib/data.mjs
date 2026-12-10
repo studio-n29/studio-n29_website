@@ -15,7 +15,7 @@ export const ACCESS_KEY = "2061a5e7-2cc7-434f-b98f-9d11cdc1b6da"; // Web3Forms p
 /** Google Play closed test of Heroes Dawn (page heroes-dawn-test.html). Fill both links once the Google Group and the Play Console test exist;
  *  an empty or non-https link renders a disabled "opening soon" button, never a dead link. group: Google Group (open to everyone) used as the tester list;
  *  optin: the "become a tester" link shown in the Play Console for the closed test. */
-export const TEST = { group: "", optin: "" };
+export const TEST = { group: "https://groups.google.com/g/heroes-dawn-testeurs", optin: "https://play.google.com/apps/testing/com.heroesdawn.studion29" };
 export const testLink = (url) => { const u = typeof url === "string" ? url.trim() : ""; return /^https:\/\//.test(u) ? u : null; };
 
 /** Steam store page of Heroes Dawn. Leave empty until the page exists: the wishlist button then shows "Coming soon on Steam". */
