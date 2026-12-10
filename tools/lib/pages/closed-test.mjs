@@ -24,7 +24,7 @@ ${header(p, "heroes")}
       ${sectionHead("test.eyebrow", "test.title", "test.lead")}
       <ol class="test-steps">
         ${step(1, "step1", button(links.group, "test.step1.btn"))}
-        ${step(2, "step2", button(links.optin, "test.step2.btn"))}
+        ${step(2, "step2", button(testLink(links.group) ? links.optin : "", "test.step2.btn"))}
         ${step(3, "step3")}
       </ol>
       ${tx("p", "test.note", "teaser-note")}

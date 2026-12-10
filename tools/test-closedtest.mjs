@@ -33,6 +33,14 @@ t("render: each button becomes a link independently", () => {
   const both = render({ group: g, optin: "https://play.google.com/apps/testing/x" });
   assert.ok(!both.includes('aria-disabled="true"'));
 });
+t("render: step 2 stays disabled while step 1 has no valid link", () => {
+  const o = "https://play.google.com/apps/testing/x";
+  for (const group of ["", "http://x", "   "]) {
+    const h = render({ group, optin: o });
+    assert.equal((h.match(/aria-disabled="true"/g) || []).length, 2, "group=" + JSON.stringify(group));
+    assert.ok(!h.includes(`href="${o}"`), "opt-in link must not be live without the group link");
+  }
+});
 t("render ignores non-https links", () => {
   const h = render({ group: "javascript:alert(1)", optin: "http://x" });
   assert.ok(!h.includes("javascript:") && !h.includes('href="http://x"'));
