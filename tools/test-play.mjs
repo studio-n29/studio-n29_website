@@ -7,7 +7,7 @@ import { ROOT, GAMES, DEMO_GAME, gameBuildSrc, gameBuild, en, fr } from "./lib/d
 let n = 0;
 const t = (name, fn) => { try { fn(); n++; console.log("  ok  ", name); } catch (e) { console.error("  FAIL", name, "\n", e.message); process.exitCode = 1; } };
 const read = (f) => readFileSync(join(ROOT, f), "utf8");
-const SLUGS = ["delight", "discosmos", "hell-rising", "heroes-dawn"];
+const SLUGS = ["heroes-dawn", "hell-rising", "delight", "discosmos"]; // library order
 
 console.log("data");
 t("GAMES lists the four games", () => assert.deepEqual(GAMES.map((g) => g.slug), SLUGS));

@@ -682,6 +682,16 @@ h1, h2, h3, h4, p { margin: 0; }
 .play-credits ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
 .play-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
+/* Heroes Dawn closed-test page */
+.test-steps { list-style: none; display: grid; gap: 1.2rem; margin: 2.2rem 0 1.6rem; padding: 0; max-width: 46rem; }
+.test-step { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: start; padding: 1.4rem 1.5rem; border: 1px solid rgba(214, 175, 91, 0.28); background: rgba(16, 28, 41, 0.55); }
+.test-step h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 0 0 0.4rem; }
+.test-step p { color: var(--muted); margin: 0 0 1rem; }
+.test-step .btn { justify-self: start; }
+.test-num { width: 2.6rem; height: 2.6rem; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 1.3rem; color: #101c29; background: linear-gradient(135deg, var(--gold-hi), var(--gold)); }
+.btn[aria-disabled="true"] { opacity: 0.55; pointer-events: none; cursor: default; }
+@media (max-width: 560px) { .test-step { grid-template-columns: 1fr; } }
+
 /* animations.css */
 /* Scroll reveal (only when JS is running) */
 .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0s); }

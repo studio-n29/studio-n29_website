@@ -7,7 +7,7 @@ import { join, dirname } from "node:path";
 import { ROOT, fr, en } from "./lib/data.mjs";
 
 const errors = [];
-const pages = ["index.html", "heroes-dawn.html", "portfolio.html", "studio.html", "hell-rising.html", "contact.html", "playable-games.html", ...readdirSync(join(ROOT, "projects")).map((f) => `projects/${f}`), ...readdirSync(join(ROOT, "play")).map((f) => `play/${f}`)];
+const pages = ["index.html", "heroes-dawn.html", "portfolio.html", "studio.html", "hell-rising.html", "contact.html", "playable-games.html", "heroes-dawn-test.html", ...readdirSync(join(ROOT, "projects")).map((f) => `projects/${f}`), ...readdirSync(join(ROOT, "play")).map((f) => `play/${f}`)];
 
 for (const page of pages) {
   const html = readFileSync(join(ROOT, page), "utf8");

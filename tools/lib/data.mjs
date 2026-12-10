@@ -15,6 +15,11 @@ export const ACCESS_KEY = "2061a5e7-2cc7-434f-b98f-9d11cdc1b6da"; // Web3Forms p
 /** Android Alpha sign-up (Supabase, table public.site_alpha_signups: insert-only for the public key). Export the list as CSV from the Supabase dashboard
  *  (Table Editor > site_alpha_signups > Export) and import the emails in Google Play Console. The publishable key is public by design. */
 export const ALPHA = { url: "https://ulwbghlrglwccozbdlvr.supabase.co", key: "sb_publishable_0Zig_nNczVDf_U5MuMxEQQ_fU1b0J8m" };
+/** Google Play closed test of Heroes Dawn (page heroes-dawn-test.html). Fill both links once the Google Group and the Play Console test exist;
+ *  an empty or non-https link renders a disabled "opening soon" button, never a dead link. group: Google Group (open to everyone) used as the tester list;
+ *  optin: the "become a tester" link shown in the Play Console for the closed test. */
+export const TEST = { group: "", optin: "" };
+export const testLink = (url) => { const u = typeof url === "string" ? url.trim() : ""; return /^https:\/\//.test(u) ? u : null; };
 
 /** Steam store page of Heroes Dawn. Leave empty until the page exists: the wishlist button then shows "Coming soon on Steam". */
 export const STEAM_URL = "";
@@ -68,14 +73,14 @@ export const gameBuild = (slug, host = BUILDS_HOST) => (host ? `${host.replace(/
 /** Playable (WebGL) games. Image paths are relative to assets/. `credits` (optional): { school, team: [{ name, role }] } shown under the controls ; fill `team` with the real names. `build` is a local folder (builds/<slug>/, with an index.html) or an https:// URL.
  *  Set ready: true once the build is uploaded: until then the game shows "Coming soon" and no iframe/link points to the missing folder. */
 export const GAMES = [
+  { slug: "heroes-dawn", name: "Heroes Dawn", hero: "heroes-dawn/keyart.webp", cover: "heroes-dawn/keyart-960.webp", engine: "Unity 6", build: gameBuild("heroes-dawn"), ready: true, aspect: "16 / 9", page: "heroes-dawn.html",
+    shots: ["heroes-dawn/combat-800.webp", "heroes-dawn/plateau.webp", "heroes-dawn/qg.webp"] },
+  { slug: "hell-rising", name: "Hell Rising", hero: "play/hell-rising.webp", cover: "play/hell-rising-800.webp", engine: "Unity", build: gameBuild("hell-rising"), ready: true, aspect: "16 / 9", page: "hell-rising.html",
+    shots: ["hell-rising/hud-800.webp", "hell-rising/impact-800.webp", "hell-rising/arene-800.webp"] },
   { slug: "delight", name: "Delight", hero: "play/delight.webp", cover: "play/delight-800.webp", engine: "Unity 6", build: gameBuild("delight"), ready: true, credits: { school: "Rubika", team: [] }, aspect: "16 / 9", page: "projects/delight.html",
     shots: ["projects/delight/03.webp", "projects/delight/04.webp", "projects/delight/06.webp"] },
   { slug: "discosmos", name: "Discosmos", hero: "play/discosmos.webp", cover: "play/discosmos-800.webp", engine: "Unity (URP)", build: gameBuild("discosmos"), ready: true, credits: { school: "Rubika", team: [] }, aspect: "16 / 9", page: "projects/discosmos.html",
     shots: ["projects/discosmos/01.webp", "projects/discosmos/02.webp", "projects/discosmos/03.webp"] },
-  { slug: "hell-rising", name: "Hell Rising", hero: "play/hell-rising.webp", cover: "play/hell-rising-800.webp", engine: "Unity", build: gameBuild("hell-rising"), ready: true, aspect: "16 / 9", page: "hell-rising.html",
-    shots: ["hell-rising/hud-800.webp", "hell-rising/impact-800.webp", "hell-rising/arene-800.webp"] },
-  { slug: "heroes-dawn", name: "Heroes Dawn", hero: "heroes-dawn/keyart.webp", cover: "heroes-dawn/keyart-960.webp", engine: "Unity 6", build: gameBuild("heroes-dawn"), ready: true, aspect: "16 / 9", page: "heroes-dawn.html",
-    shots: ["heroes-dawn/combat-800.webp", "heroes-dawn/plateau.webp", "heroes-dawn/qg.webp"] },
 ];
 /** Sample page (play/demo.html): same layout as a game page, with a tiny WebGL demo. Not listed in the library or the sitemap. */
 export const DEMO_GAME = { slug: "demo", name: "WebGL demo", hero: "hell-rising/gros-plan.webp", cover: "hell-rising/gros-plan-800.webp", engine: "WebGL", build: "builds/demo/", ready: true, aspect: "16 / 9", page: "playable-games.html", shots: [] };

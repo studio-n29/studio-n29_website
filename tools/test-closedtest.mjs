@@ -1,0 +1,46 @@
+// Tests for the Heroes Dawn closed-test page. Run: npm run build && node tools/test-closedtest.mjs
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import assert from "node:assert/strict";
+import { ROOT, TEST, testLink, en, fr } from "./lib/data.mjs";
+import { render } from "./lib/pages/closed-test.mjs";
+
+let n = 0;
+const t = (name, fn) => { try { fn(); n++; console.log("  ok  ", name); } catch (e) { console.error("  FAIL", name, "\n", e.message); process.exitCode = 1; } };
+const read = (f) => readFileSync(join(ROOT, f), "utf8");
+
+console.log("closed test page");
+t("testLink: only https URLs are kept", () => {
+  assert.equal(testLink("https://groups.google.com/g/x"), "https://groups.google.com/g/x");
+  assert.equal(testLink("  https://play.google.com/apps/testing/x  "), "https://play.google.com/apps/testing/x");
+  for (const bad of ["", "   ", "http://x", "javascript:alert(1)", undefined]) assert.equal(testLink(bad), null, String(bad));
+});
+t("i18n keys exist in en and fr", () => {
+  const keys = ["page.test.title", "page.test.desc", "test.eyebrow", "test.title", "test.lead", "test.step1.title", "test.step1.text", "test.step1.btn", "test.step2.title", "test.step2.text", "test.step2.btn", "test.step3.title", "test.step3.text", "test.soon", "test.note", "test.back", "test.cta.title", "test.cta.text", "test.cta.btn"];
+  for (const k of keys) { assert.ok(k in en, `en ${k}`); assert.ok(k in fr, `fr ${k}`); }
+});
+t("render with empty links: three steps, disabled buttons, no external href", () => {
+  const h = render({ group: "", optin: "" });
+  assert.equal((h.match(/class="test-step"/g) || []).length, 3);
+  assert.ok(h.includes('data-i18n="test.soon"') && h.includes('aria-disabled="true"'));
+  assert.ok(!h.includes('href="https://groups.google.com') && !h.includes('href="https://play.google.com'));
+});
+t("render: each button becomes a link independently", () => {
+  const g = "https://groups.google.com/g/n29-test";
+  const h = render({ group: g, optin: "" });
+  assert.equal(h.split(`href="${g}"`).length - 1, 1);
+  assert.equal((h.match(/aria-disabled="true"/g) || []).length, 1, "step 2 still disabled");
+  const both = render({ group: g, optin: "https://play.google.com/apps/testing/x" });
+  assert.ok(!both.includes('aria-disabled="true"'));
+});
+t("render ignores non-https links", () => {
+  const h = render({ group: "javascript:alert(1)", optin: "http://x" });
+  assert.ok(!h.includes("javascript:") && !h.includes('href="http://x"'));
+  assert.equal((h.match(/aria-disabled="true"/g) || []).length, 2);
+});
+t("TEST defaults are strings", () => assert.ok(typeof TEST.group === "string" && typeof TEST.optin === "string"));
+if (existsSync(join(ROOT, "heroes-dawn-test.html"))) {
+  t("built page is listed in the sitemap", () => assert.ok(read("sitemap.xml").includes("heroes-dawn-test.html")));
+  t("English pre-render has no French text", () => { const h = read("heroes-dawn-test.html"); assert.ok(!/Rejoignez|Installez|Devenez/.test(h.replace(/data-i18n[^>]*>/g, ""))); });
+}
+console.log(`${n} passed`);

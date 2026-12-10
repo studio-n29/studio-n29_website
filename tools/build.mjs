@@ -12,6 +12,7 @@ import * as hr from "./lib/pages/hell-rising.mjs";
 import * as contact from "./lib/pages/contact.mjs";
 import * as project from "./lib/pages/project.mjs";
 import * as library from "./lib/pages/playable-games.mjs";
+import * as closedTest from "./lib/pages/closed-test.mjs";
 import * as play from "./lib/pages/play.mjs";
 
 const out = (file, html) => writeFileSync(join(ROOT, file), html);
@@ -37,10 +38,11 @@ const subpages = PROJECTS.filter((p) => !p.href);
 subpages.forEach((p) => out(`projects/${p.slug}.html`, project.render(p)));
 out("projects/heroes-dawn.html", project.redirect());
 out("playable-games.html", library.render());
+out("heroes-dawn-test.html", closedTest.render());
 GAMES.forEach((g) => out(`play/${g.slug}.html`, play.render(g)));
 out("play/demo.html", play.render(DEMO_GAME, { demo: true })); // sample page: not in the sitemap
 
-const urls = ["", "heroes-dawn.html", "portfolio.html", "studio.html", "hell-rising.html", "contact.html", "playable-games.html", ...GAMES.map((g) => `play/${g.slug}.html`), ...subpages.map((p) => `projects/${p.slug}.html`)];
+const urls = ["", "heroes-dawn.html", "portfolio.html", "studio.html", "hell-rising.html", "contact.html", "playable-games.html", "heroes-dawn-test.html", ...GAMES.map((g) => `play/${g.slug}.html`), ...subpages.map((p) => `projects/${p.slug}.html`)];
 out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built 6 pages + ${subpages.length} project pages.`);
