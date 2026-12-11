@@ -2,7 +2,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
-import { ROOT, TEST, testLink, en, fr } from "./lib/data.mjs";
+import { ROOT, TEST, testLink, hdImages, en, fr } from "./lib/data.mjs";
 import { render } from "./lib/pages/closed-test.mjs";
 
 let n = 0;
@@ -71,5 +71,29 @@ t("the old form is gone", () => {
     assert.ok(!Object.keys(o).some((k) => k.startsWith("alpha.done.")), l + " alpha.done.*");
     for (const k of ["alpha.email", "alpha.consent", "alpha.submit", "alpha.again"]) assert.ok(!(k in o), l + " " + k);
   }
+});
+console.log("screenshots");
+t("page shows 6 game screenshots in a zoomable gallery, shots before the steps", () => {
+  const h = render({ group: "", optin: "" });
+  assert.ok(h.includes("data-gallery"), "gallery container");
+  assert.equal((h.match(/class="shot[ "]/g) || []).length, 6);
+  assert.ok(h.indexOf("data-gallery") < h.indexOf('class="test-steps"'), "gallery before the steps");
+  assert.ok(h.includes("js/lightbox.js"), "lightbox script");
+});
+t("screenshots exist on disk with alt text keys in en and fr", () => {
+  const h = render({ group: "", optin: "" });
+  const names = [...h.matchAll(/assets\/heroes-dawn\/([a-z-]+?)(?:-800)?\.webp/g)].map((m) => m[1]);
+  assert.ok(names.length >= 6, "image references found");
+  for (const nm of new Set(names)) assert.ok(existsSync(join(ROOT, "assets", "heroes-dawn", nm + ".webp")), nm);
+  for (const x of hdImages.filter((i) => names.includes(i.name))) { assert.ok(("hd.cap." + x.cap) in en && ("hd.cap." + x.cap) in fr, x.cap); }
+  for (const k of ["test.shots.eyebrow", "test.shots.title"]) assert.ok(k in en && k in fr, k);
+});
+console.log("ios button");
+t("page has a Test from iOS button to the WebGL play page, always live (no TEST link needed)", () => {
+  const h = render({ group: "", optin: "" });
+  assert.ok(h.includes('href="play/heroes-dawn.html"'), "link to the play page");
+  assert.ok(h.includes('data-i18n="test.ios.btn"'), "button label key");
+  for (const k of ["test.ios.title", "test.ios.text", "test.ios.btn"]) assert.ok(k in en && k in fr, k);
+  assert.equal(en["test.ios.btn"], "Test from iOS");
 });
 console.log(`${n} passed`);

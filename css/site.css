@@ -679,6 +679,12 @@ h1, h2, h3, h4, p { margin: 0; }
 .test-num { width: 2.6rem; height: 2.6rem; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 1.3rem; color: #101c29; background: linear-gradient(135deg, var(--gold-hi), var(--gold)); }
 .btn[aria-disabled="true"] { opacity: 0.55; pointer-events: none; cursor: default; }
 @media (max-width: 560px) { .test-step { grid-template-columns: 1fr; } }
+.test-shots { margin: 1.4rem 0 2rem; }
+.test-shots.gallery--grid { grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+@media (max-width: 700px) { .test-shots.gallery--grid { grid-template-columns: repeat(2, 1fr); } }
+.test-ios { max-width: 46rem; padding: 1.4rem 1.5rem; border: 1px dashed rgba(214, 175, 91, 0.35); display: grid; gap: 0.6rem; justify-items: start; }
+.test-ios h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 2.2vw, 1.7rem); margin: 0; }
+.test-ios p { color: var(--muted); margin: 0 0 0.6rem; }
 
 /* animations.css */
 /* Scroll reveal (only when JS is running) */

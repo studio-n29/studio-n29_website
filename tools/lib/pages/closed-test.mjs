@@ -1,6 +1,9 @@
 // Heroes Dawn closed-test page: join the Google Group, then the Play Console opt-in link (links: TEST in data.mjs).
-import { SITE, TEST, testLink, t, tx } from "../data.mjs";
-import { head, header, footer, scripts, sectionHead } from "../layout.mjs";
+import { SITE, TEST, testLink, hdImages, t, tx } from "../data.mjs";
+import { head, header, footer, scripts, sectionHead, hdImg } from "../layout.mjs";
+
+// Game screenshots shown above the steps (names from the Heroes Dawn gallery, same zoom/lightbox).
+const SHOTS = ["combat", "plateau", "qg", "fiche", "missions", "combat-sort"];
 
 const button = (url, key) => {
   const u = testLink(url);
@@ -22,16 +25,24 @@ ${header(p, "heroes")}
   <section class="section test-section">
     <div class="wrap">
       ${sectionHead("test.eyebrow", "test.title", "test.lead")}
+      ${sectionHead("test.shots.eyebrow", "test.shots.title")}
+      <div class="gallery gallery--grid test-shots" data-gallery>
+        ${SHOTS.map((n, i) => { const x = hdImages.find((s) => s.name === n); return `<button type="button" class="shot reveal" style="--d:${(i % 3) * 0.07}s" aria-label="${t("pg.zoom")}" data-i18n-attr="aria-label:pg.zoom">${hdImg(p, x.name, "", { w: x.w, h: x.h, altKey: `hd.cap.${x.cap}`, sizes: "(max-width: 700px) 100vw, 33vw" })}</button>`; }).join("")}
+      </div>
       <ol class="test-steps">
         ${step(1, "step1", button(links.group, "test.step1.btn"))}
         ${step(2, "step2", button(testLink(links.group) ? links.optin : "", "test.step2.btn"))}
         ${step(3, "step3")}
       </ol>
+      <div class="test-ios">
+        ${tx("h3", "test.ios.title")}${tx("p", "test.ios.text")}
+        <a class="btn btn--ghost" href="play/heroes-dawn.html"><span data-i18n="test.ios.btn">${t("test.ios.btn")}</span><span class="arrow" aria-hidden="true">▶</span></a>
+      </div>
       ${tx("p", "test.note", "teaser-note")}
       <p><a class="btn btn--ghost" href="heroes-dawn.html"><span data-i18n="test.back">${t("test.back")}</span></a></p>
     </div>
   </section>
 </main>
 ${footer(p)}
-${scripts(p)}`;
+${scripts(p, { lightbox: true })}`;
 };

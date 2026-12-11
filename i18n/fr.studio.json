@@ -333,5 +333,10 @@
   "test.back": "Retour à Heroes Dawn",
   "test.cta.title": "Rejoignez le test fermé.",
   "test.cta.text": "Jouez à Heroes Dawn sur Android avant la sortie. Deux clics, ouvert à tous.",
-  "test.cta.btn": "Rejoindre le test"
+  "test.cta.btn": "Rejoindre le test",
+  "test.shots.eyebrow": "Le jeu",
+  "test.shots.title": "Découvrez ce à quoi vous allez jouer.",
+  "test.ios.title": "Sur iPhone ou iPad ?",
+  "test.ios.text": "Il n'y a pas encore d'application iOS. Jouez plutôt à la version navigateur (WebGL) : aucun téléchargement, ouvrez-la simplement sur votre téléphone.",
+  "test.ios.btn": "Test from iOS"
 }
